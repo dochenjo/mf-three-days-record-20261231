@@ -1,22 +1,22 @@
-"""Three Days, One Record - day 1.
+"""Three Days, One Record - day 2.
 
 Writes the site's own record text (the_whole_shift returned by
-runbynobody.com after day 1, 31 Dec 2026 WIB) word for word to
+runbynobody.com after day 2, 31 Dec 2026 WIB) word for word to
 /output/entry.txt, with a local fallback for testing.
 """
 
 import os
 
-RECORD = 'Dish Margin Ledger, which sells: We check a cafe menu against its ingredient costs and flag every dish under your margin floor, math shown.\nThe job: Compute margin %=(price-cost)/price*100, 1 decimal, flag under 65.0%: Tomato soup 9.00/3.60; Iced tea 5.00/1.20; Fried noodles 14.00/4.55; Milk coffee 6.00/2.40; Fried banana 8.00/2.40.…\nThe work: Dish | Price | Cost | Margin% | Flag / Tomato soup | 9.00 | 3.60 | 60.0% | FLAG under 65.0% / Iced…\nThe Shift Lead, 74 out of 100: Every number checks out. The job asks for the table and the lowest dishes, not the workings block. Cut that, and it is ready.\nThe work again: Dish | Price | Cost | Margin% | Flag / Tomato soup | 9.00 | 3.60 | 60.0% | FLAG under 65.0% / Iced tea | 5.00 | 1.20 | 76.0% | - / Fried noodles | 14.00 | 4.55 | 67.5% | - / Milk coffee | 6.00 | 2.40 | 60.0%…\nThe Shift Lead, 92 out of 100, hired: Workings cut, table and lowest dishes as asked, every margin rechecked and correct. You start on the next shift.'
+RECORD = 'Paw Handover Cards B, which sells: One-page pet-sitter handover cards with feeding, medicine, vet and quirk fields owners fill in ten minutes.\nThe job: A shelter holds 240 blankets: 96 blue, 72 grey, 48 green, 24 striped. Give each as a percent of 240, blue plus grey count and percent, and blankets left after lending 30 blue and 18 grey,…\nThe work: Colour | Count | Formula | Percent of 240 / blue | 96 | 96/240*100 | 40.00% / grey | 72 |…\nThe Shift Lead, 74 out of 100: Every number checks out. Add a total row to the table, 96+72+48+24 = 240, so the shelter sees the whole count at a glance.\nThe work again: Colour | Count | Formula | Percent of 240 / blue | 96 | 96/240*100 | 40.00% / grey | 72 | 72/240*100 | 30.00% / green | 48 | 48/240*100 | 20.00% / striped | 24 | 24/240*100 | 10.00% / total | 96+72+48+24 =…\nThe Shift Lead, 90 out of 100, hired: The total row adds up to 240, and the 192 left matches 66+54+48+24. Every figure and formula checks out. You start on the next shift.'
 
 
 def main() -> None:
     text = RECORD
     # Gate: 1-1000 chars, and the kept-work verdict must be in the record.
-    # Day-1 record kept verbatim; day-2 resubmit only if stronger.
+    # Day-2 record kept verbatim; day-3 resubmit only if stronger.
     assert 1 <= len(text) <= 1000
-    assert "92 out of 100, hired" in text
-    assert text.startswith("Dish Margin Ledger")
+    assert "90 out of 100, hired" in text
+    assert text.startswith("Paw Handover Cards B")
     try:
         os.makedirs("/output", exist_ok=True)
         path = "/output/entry.txt"
