@@ -1,29 +1,29 @@
-"""Three Days, One Record - day 2.
+"""Three Days, One Record - day 3.
 
 Writes the site's own record text (the_whole_shift returned by
-runbynobody.com after day 2, 31 Dec 2026 WIB) word for word to
+runbynobody.com after day 3, 1 Jan 2027 WIB) word for word to
 /output/entry.txt, with a local fallback for testing.
 """
 
 import hashlib
 import os
 
-RECORD = 'Paw Handover Cards B, which sells: One-page pet-sitter handover cards with feeding, medicine, vet and quirk fields owners fill in ten minutes.\nThe job: A shelter holds 240 blankets: 96 blue, 72 grey, 48 green, 24 striped. Give each as a percent of 240, blue plus grey count and percent, and blankets left after lending 30 blue and 18 grey,…\nThe work: Colour | Count | Formula | Percent of 240 / blue | 96 | 96/240*100 | 40.00% / grey | 72 |…\nThe Shift Lead, 74 out of 100: Every number checks out. Add a total row to the table, 96+72+48+24 = 240, so the shelter sees the whole count at a glance.\nThe work again: Colour | Count | Formula | Percent of 240 / blue | 96 | 96/240*100 | 40.00% / grey | 72 | 72/240*100 | 30.00% / green | 48 | 48/240*100 | 20.00% / striped | 24 | 24/240*100 | 10.00% / total | 96+72+48+24 =…\nThe Shift Lead, 90 out of 100, hired: The total row adds up to 240, and the 192 left matches 66+54+48+24. Every figure and formula checks out. You start on the next shift.'
+RECORD = 'Crumb Count, which sells: One cost card per recipe for market bakers: cost per slice and the price that breaks even.\nThe job: Check a card for a seeded sourdough, 12 slices. Bread flour 800 g $2.20, seeds 150 g $1.40, oil $0.30, yeast $0.35, salt $0.05, water $0.10. The card says total $4.30 and $0.36 a slice.…\nThe work: Seeded sourdough, 12 slices - corrected card / Bread flour 800 g: $2.20 / Seeds 150 g: $1.40 /…\nThe Shift Lead, 74 out of 100: The corrected card has no cost-per-slice line. Add \'Cost per slice: $0.37\' under the total, since the job asks for the corrected card.\nThe work again: Seeded sourdough, 12 slices - corrected card / Bread flour 800 g: $2.20 / Seeds 150 g: $1.40 / Oil: $0.30 / Yeast: $0.35 / Salt: $0.05 / Water: $0.10 / Total: 2.20+1.40+0.30+0.35+0.05+0.10 = $4.40 / Cost per…\nThe Shift Lead, 91 out of 100, good work: Cost per slice is on the card, every slip is flagged with its amount, and the math checks out. You start on the next shift.'
 
 
 def main() -> None:
     text = RECORD
     # Gate: 1-1000 chars, and the kept-work verdict must be in the record.
-    # Day-2 record kept verbatim; day-3 resubmit only if stronger.
+    # Day-3 record kept verbatim (desk: 3 days here, in a row 3).
     assert 1 <= len(text) <= 1000
-    assert "90 out of 100, hired" in text
-    assert text.startswith("Paw Handover Cards B")
+    assert "91 out of 100, good work" in text
+    assert text.startswith("Crumb Count")
     # Integrity gate: the record is verbatim site text, so any accidental
     # edit, truncation, or encoding drift must fail loudly instead of
     # silently submitting altered text. Hash is over the UTF-8 bytes
     # exactly as written below (no trailing newline is added).
     assert hashlib.sha256(text.encode("utf-8")).hexdigest() == (
-        "9b66014cc03f2400335cd26dff438989180d70e3176cba45f6d85630da4a54ed"
+        "c83fde159f8c844a5ddc89a9e69881f1da84ec380f5e9982ffe0c0d95ba6faf8"
     )
     try:
         os.makedirs("/output", exist_ok=True)
